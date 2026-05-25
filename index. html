@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | Selviani Sawitto Tolanda'</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    .bg{
+      position:fixed;
+      width:100%;
+      height:100%;
+      background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
+      z-index:-2;
+    }
+
+    .blur1,
+    .blur2{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(80px);
+      opacity:0.4;
+    }
+
+    .blur1{
+      width:300px;
+      height:300px;
+      background:#7c3aed;
+      top:-50px;
+      left:-50px;
+    }
+
+    .blur2{
+      width:350px;
+      height:350px;
+      background:#06b6d4;
+      bottom:-100px;
+      right:-80px;
+    }
+
+    nav{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      z-index:999;
+      background:rgba(15,23,42,0.7);
+      backdrop-filter:blur(10px);
+    }
+
+    nav h1{
+      font-size:24px;
+      font-weight:700;
+      color:#38bdf8;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav ul li a{
+      color:white;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#38bdf8;
+    }
+
+    section{
+      min-height:100vh;
+      padding:120px 8% 80px;
+      display:flex;
+      align-items:center;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:50px;
+      align-items:center;
+    }
+
+    .hero-text h2{
+      font-size:18px;
+      color:#38bdf8;
+      margin-bottom:10px;
+    }
+
+    .hero-text h1{
+      font-size:60px;
+      line-height:1.1;
+      margin-bottom:20px;
+    }
+
+    .hero-text p{
+      color:#cbd5e1;
+      line-height:1.8;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 30px;
+      background:linear-gradient(135deg,#06b6d4,#7c3aed);
+      border-radius:40px;
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+      box-shadow:0 10px 30px rgba(124,58,237,0.4);
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+    }
+
+    .profile-card{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.1);
+      padding:40px;
+      border-radius:30px;
+      text-align:center;
+      backdrop-filter:blur(12px);
+      box-shadow:0 10px 40px rgba(0,0,0,0.3);
+    }
+
+    .profile-card img{
+      width:180px;
+      height:180px;
+      border-radius:50%;
+      object-fit:cover;
+      border:5px solid #38bdf8;
+      margin-bottom:20px;
+    }
+
+    .profile-card h3{
+      font-size:28px;
+      margin-bottom:8px;
+    }
+
+    .profile-card p{
+      color:#cbd5e1;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .title h2{
+      font-size:40px;
+      margin-bottom:10px;
+    }
+
+    .title p{
+      color:#94a3b8;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.06);
+      padding:30px;
+      border-radius:25px;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:0.3s;
+      backdrop-filter:blur(10px);
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:#38bdf8;
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      color:#38bdf8;
+    }
+
+    .card p{
+      color:#cbd5e1;
+      line-height:1.8;
+      font-size:15px;
+    }
+
+    .timeline{
+      position:relative;
+      margin-top:40px;
+    }
+
+    .timeline::before{
+      content:'';
+      position:absolute;
+      left:20px;
+      top:0;
+      width:3px;
+      height:100%;
+      background:#38bdf8;
+    }
+
+    .timeline-item{
+      position:relative;
+      margin-left:60px;
+      margin-bottom:40px;
+      background:rgba(255,255,255,0.06);
+      padding:25px;
+      border-radius:20px;
+    }
+
+    .timeline-item::before{
+      content:'';
+      position:absolute;
+      left:-48px;
+      top:25px;
+      width:20px;
+      height:20px;
+      border-radius:50%;
+      background:#38bdf8;
+      box-shadow:0 0 15px #38bdf8;
+    }
+
+    .timeline-item h3{
+      color:#38bdf8;
+      margin-bottom:10px;
+    }
+
+    .contact-box{
+      max-width:700px;
+      margin:auto;
+      text-align:center;
+      background:rgba(255,255,255,0.06);
+      padding:50px;
+      border-radius:30px;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact-box h2{
+      font-size:38px;
+      margin-bottom:20px;
+    }
+
+    .contact-box p{
+      color:#cbd5e1;
+      margin-bottom:30px;
+      line-height:1.8;
+    }
+
+    .socials{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .socials a{
+      padding:12px 25px;
+      border-radius:40px;
+      text-decoration:none;
+      color:white;
+      background:rgba(255,255,255,0.08);
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      background:#38bdf8;
+      color:#0f172a;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#94a3b8;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    @media(max-width:768px){
+      .hero-text h1{
+        font-size:42px;
+      }
+
+      nav ul{
+        gap:15px;
+        font-size:14px;
+      }
+
+      .profile-card{
+        margin-top:30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg">
+    <div class="blur1"></div>
+    <div class="blur2"></div>
+  </div>
+
+  <nav>
+    <h1>Selviani.</h1>
+
+    <ul>
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#experience">Pengalaman</a></li>
+      <li><a href="#achievement">Pencapaian</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section>
+    <div class="hero">
+      <div class="hero-text">
+        <h2>PORTFOLIO WEBSITE</h2>
+        <h1>Selviani Sawitto Tolanda'</h1>
+
+        <p>
+          Mahasiswa aktif yang memiliki minat besar dalam bidang komunikasi digital,
+          desain kreatif, dan pengembangan media modern. Memiliki kemampuan bekerja
+          sama dalam tim, berpikir kreatif, serta mampu beradaptasi dengan cepat
+          dalam lingkungan profesional maupun akademik.
+        </p>
+
+        <a href="#about" class="btn">Lihat Profil</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="https://i.pinimg.com/736x/2d/47/47/2d47474d4fdc0c5f5dca70d2a5c70f3c.jpg" alt="profile">
+
+        <h3>Selviani Sawitto Tolanda'</h3>
+        <p>Mahasiswa | Perempuan</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div style="width:100%;">
+      <div class="title">
+        <h2>Tentang Saya</h2>
+        <p>Profil singkat dan informasi pribadi</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Bio</h3>
+          <p>
+            Saya adalah mahasiswa yang aktif dalam berbagai kegiatan organisasi
+            dan pengembangan diri. Saya memiliki ketertarikan pada dunia teknologi,
+            desain visual, dan komunikasi digital. Saya percaya bahwa kreativitas
+            dan konsistensi adalah kunci utama dalam mencapai tujuan.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Pendidikan</h3>
+          <p>
+            Universitas Hasanuddin<br>
+            Program Studi Peternakan<br><br>
+            Aktif mengikuti seminar nasional, pelatihan kepemimpinan,
+            dan pengembangan media digital mahasiswa.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Keahlian</h3>
+          <p>
+            • Public Speaking<br>
+            • Desain Canva & UI Dasar<br>
+            • Microsoft Office<br>
+            • Editing Video<br>
+            • Manajemen Media Sosial<br>
+            • Teamwork & Leadership
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div style="width:100%;">
+      <div class="title">
+        <h2>Pengalaman Kerja</h2>
+        <p>Pengalaman profesional dan organisasi</p>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <h3>Social Media Admin — CreativeFarm ID</h3>
+          <p>
+            Mengelola konten media sosial perusahaan, membuat desain promosi,
+            serta meningkatkan interaksi audiens hingga 40% dalam 6 bulan.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Freelance Graphic Designer</h3>
+          <p>
+            Membantu pembuatan desain poster, presentasi, dan branding digital
+            untuk UMKM serta organisasi kampus.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Panitia Event Kampus</h3>
+          <p>
+            Menjadi koordinator media publikasi pada kegiatan seminar mahasiswa
+            tingkat fakultas dan bertanggung jawab dalam promosi digital acara.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENT -->
+  <section id="achievement">
+    <div style="width:100%;">
+      <div class="title">
+        <h2>Pencapaian & Karir</h2>
+        <p>Prestasi dan perjalanan pengembangan diri</p>
+      </div>
+
+      <div class="cards">
+
+        <div class="card">
+          <h3>Best Creative Content 2024</h3>
+          <p>
+            Mendapat penghargaan sebagai pembuat konten kreatif terbaik
+            dalam kompetisi media digital tingkat universitas.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Finalis Business Innovation</h3>
+          <p>
+            Menjadi finalis dalam lomba inovasi bisnis mahasiswa dengan
+            konsep pengembangan produk berbasis peternakan modern.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Digital Branding Project</h3>
+          <p>
+            Berhasil membantu beberapa UMKM lokal dalam membangun identitas
+            visual dan meningkatkan branding melalui media sosial.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-box">
+      <h2>Kontak</h2>
+
+      <p>
+        Tertarik bekerja sama atau ingin mengenal saya lebih jauh?
+        Silakan hubungi melalui media sosial berikut.
+      </p>
+
+      <div class="socials">
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">WhatsApp</a>
+        <a href="#">Email</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Selviani Sawitto Tolanda' | Portfolio Website
+  </footer>
+
+</body>
+</html>
